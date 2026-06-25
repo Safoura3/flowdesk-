@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlowDesk — Soumettre une demande</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="logo" href="/"><span class="dot"></span>Flow<span>Desk</span></a>
+      <nav class="topnav">
+        <a href="/">Tableau de bord</a>
+        <a href="/soumettre" class="actif">Soumettre une demande</a>
+      </nav>
+      <a href="/" class="btn btn-ghost cta">← Retour au tableau de bord</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="form-card">
+      <h1>Soumettre une demande</h1>
+      <p class="subtitle">Décrivez votre demande : elle sera automatiquement triée et orientée vers le bon service.</p>
+
+      <form id="form">
+        <label for="titre">Objet de la demande *</label>
+        <input type="text" id="titre" required placeholder="Ex : Problème de connexion, demande de devis…">
+
+        <label for="description">Description</label>
+        <textarea id="description" placeholder="Donnez quelques détails…"></textarea>
+
+        <label for="demandeur">Votre nom</label>
+        <input type="text" id="demandeur" placeholder="Nom ou société">
+
+        <label for="email">Votre e-mail</label>
+        <input type="email" id="email" placeholder="vous@exemple.com">
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+        </div>
+      </form>
+
+      <!-- Résultat de l'automatisation (affiché après l'envoi) -->
+      <div class="resultat" id="resultat">
+        <h3>✓ Demande enregistrée et traitée automatiquement</h3>
+        <div class="ligne"><span>Catégorie détectée</span><b id="r-cat">—</b></div>
+        <div class="ligne"><span>Priorité calculée</span><b id="r-prio">—</b></div>
+        <div class="ligne"><span>Score</span><b id="r-score">—</b></div>
+        <div class="ligne"><span>Assignée à</span><b id="r-resp">—</b></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/form.js"></script>
+</body>
+</html>

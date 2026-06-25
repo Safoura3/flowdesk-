@@ -1,0 +1,115 @@
+/* =====================================================================
+   FlowDesk — design system du tableau de bord
+   ===================================================================== */
+:root {
+  --ink:#14152a; --ink-soft:#474963; --muted:#8487a0;
+  --primary:#4f46e5; --primary-d:#4035c9;
+  --accent:#ff6b57;
+  --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+  --bg:#f5f6fb; --surface:#ffffff; --line:#e7e9f3;
+  --radius:16px; --radius-sm:10px;
+  --shadow:0 10px 34px rgba(20,21,42,.08); --shadow-sm:0 3px 12px rgba(20,21,42,.05);
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Inter",system-ui,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }
+h1,h2,h3,.logo { font-family:"Space Grotesk","Inter",sans-serif; letter-spacing:-.02em; }
+a { color:inherit; text-decoration:none; }
+.wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+/* ---- Barre du haut ---- */
+.topbar { background:var(--surface); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30; }
+.topbar .wrap { display:flex; align-items:center; gap:20px; height:66px; }
+.logo { font-size:21px; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:9px; }
+.logo .dot { width:11px; height:11px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,107,87,.18); }
+.logo span { color:var(--primary); }
+.topnav { display:flex; gap:6px; margin-left:14px; }
+.topnav a { padding:8px 14px; border-radius:var(--radius-sm); font-size:14.5px; font-weight:500; color:var(--ink-soft); }
+.topnav a:hover { background:var(--bg); color:var(--primary); }
+.topnav a.actif { background:#eceafe; color:var(--primary); }
+.topbar .cta { margin-left:auto; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:var(--radius-sm); font-weight:600; font-size:14.5px; cursor:pointer; border:1px solid transparent; font-family:inherit; transition:background .15s, transform .05s; }
+.btn:active { transform:translateY(1px); }
+.btn-primary { background:var(--primary); color:#fff; }
+.btn-primary:hover { background:var(--primary-d); }
+.btn-accent { background:var(--accent); color:#fff; }
+.btn-accent:hover { background:#ee5945; }
+.btn-ghost { background:#fff; border-color:var(--line); color:var(--ink); }
+.btn-ghost:hover { border-color:var(--primary); color:var(--primary); }
+
+/* ---- Titres ---- */
+.page-head { padding:34px 0 6px; }
+.page-head h1 { font-size:30px; }
+.page-head p { color:var(--ink-soft); margin-top:4px; }
+
+/* ---- KPI ---- */
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; padding:22px 0; }
+.kpi { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow-sm); }
+.kpi .label { font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; font-weight:600; }
+.kpi .val { font-family:"Space Grotesk"; font-size:34px; font-weight:700; margin-top:6px; }
+.kpi .val.accent { color:var(--accent); } .kpi .val.green { color:var(--green); } .kpi .val.primary { color:var(--primary); }
+.kpi .sub { font-size:13px; color:var(--muted); margin-top:2px; }
+
+/* ---- Graphiques ---- */
+.charts { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; padding-bottom:8px; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow-sm); }
+.panel h3 { font-size:15px; color:var(--ink); margin-bottom:14px; }
+.panel canvas { max-height:230px; }
+
+/* ---- Zone basse : table + notifications ---- */
+.grid-bas { display:grid; grid-template-columns:2fr 1fr; gap:18px; padding:18px 0 60px; align-items:start; }
+.barre-table { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.filtres { display:flex; gap:8px; flex-wrap:wrap; }
+.filtres input, .filtres select { padding:8px 11px; border:1px solid var(--line); border-radius:var(--radius-sm); font-size:13.5px; font-family:inherit; background:#fdfdff; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th { text-align:left; color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.03em; padding:10px 12px; border-bottom:2px solid var(--line); }
+td { padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:middle; }
+tr:hover td { background:#fafbff; }
+.titre-cell { font-weight:600; color:var(--ink); }
+.titre-cell small { display:block; font-weight:400; color:var(--muted); }
+
+/* badges */
+.badge { font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+.b-cat { background:#eef0fb; color:#4338ca; }
+.b-canal { background:#eef7f3; color:#0e7a55; }
+.p-Urgente { background:#fdeaea; color:#c5302f; } .p-Haute { background:#fef0e0; color:#b4660a; }
+.p-Moyenne { background:#eef6fb; color:#1d6fa5; } .p-Basse { background:#f0f1f5; color:#6b7280; }
+select.statut-select { padding:5px 8px; border:1px solid var(--line); border-radius:8px; font-size:12.5px; font-family:inherit; background:#fff; }
+.btn-suppr { background:none; border:none; cursor:pointer; color:var(--muted); font-size:15px; padding:4px; border-radius:6px; }
+.btn-suppr:hover { background:#fdeaea; color:var(--red); }
+
+/* notifications */
+.notif { display:flex; gap:11px; padding:12px 0; border-bottom:1px solid var(--line); }
+.notif:last-child { border-bottom:0; }
+.notif .pic { width:34px; height:34px; border-radius:9px; background:#eceafe; color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.notif .pic.slack { background:#fdeaea; color:var(--red); }
+.notif .txt { font-size:13px; color:var(--ink-soft); }
+.notif .txt b { color:var(--ink); }
+
+/* ---- Formulaire de soumission ---- */
+.form-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:34px; max-width:620px; margin:34px auto 60px; }
+.form-card h1 { font-size:25px; } .form-card .subtitle { color:var(--ink-soft); margin:6px 0 22px; }
+label { display:block; font-weight:600; font-size:14px; margin:15px 0 6px; }
+input[type=text], input[type=email], textarea, select.full {
+  width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:var(--radius-sm);
+  font-size:15px; font-family:inherit; background:#fdfdff; }
+input:focus, textarea:focus, select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(79,70,229,.15); }
+textarea { resize:vertical; min-height:110px; }
+.form-actions { margin-top:22px; }
+
+/* resultat de l'automatisation (apres soumission) */
+.resultat { margin-top:24px; border:1px solid var(--line); border-left:4px solid var(--green); border-radius:var(--radius-sm); background:#f4fbf8; padding:18px 20px; display:none; }
+.resultat.show { display:block; }
+.resultat h3 { font-size:15px; color:var(--green); margin-bottom:10px; }
+.resultat .ligne { display:flex; justify-content:space-between; padding:5px 0; font-size:14px; border-bottom:1px dashed #d8ece4; }
+.resultat .ligne:last-child { border-bottom:0; }
+.resultat .ligne span:first-child { color:var(--ink-soft); }
+.resultat .ligne b { color:var(--ink); }
+
+.empty { text-align:center; color:var(--muted); padding:34px; }
+
+@media (max-width:900px) {
+  .kpis { grid-template-columns:1fr 1fr; }
+  .charts { grid-template-columns:1fr; }
+  .grid-bas { grid-template-columns:1fr; }
+  .topnav { display:none; }
+}

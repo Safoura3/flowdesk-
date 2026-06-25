@@ -1,0 +1,95 @@
+{
+  "name": "FlowDesk - Capture des demandes entrantes",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "flowdesk-demande",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "b1a1f001-0000-4000-8000-000000000001",
+      "name": "Webhook (demande entrante)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [260, 300],
+      "webhookId": "flowdesk-demande"
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            { "name": "titre", "value": "={{ $json[\"sujet\"] || $json[\"titre\"] }}" },
+            { "name": "description", "value": "={{ $json[\"message\"] || $json[\"description\"] }}" },
+            { "name": "demandeur", "value": "={{ $json[\"nom\"] || $json[\"demandeur\"] }}" },
+            { "name": "email", "value": "={{ $json[\"email\"] }}" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1a1f001-0000-4000-8000-000000000002",
+      "name": "Mise en forme des champs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:5000/api/webhook/n8n",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "b1a1f001-0000-4000-8000-000000000003",
+      "name": "Envoyer a FlowDesk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            { "value1": "={{ $json[\"demande\"][\"priorite\"] }}", "value2": "Urgente" }
+          ]
+        }
+      },
+      "id": "b1a1f001-0000-4000-8000-000000000004",
+      "name": "Priorite urgente ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [980, 300]
+    },
+    {
+      "parameters": {},
+      "id": "b1a1f001-0000-4000-8000-000000000005",
+      "name": "Alerter l'equipe (Slack/Email)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1220, 220]
+    },
+    {
+      "parameters": {},
+      "id": "b1a1f001-0000-4000-8000-000000000006",
+      "name": "Fin (file standard)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [1220, 400]
+    }
+  ],
+  "connections": {
+    "Webhook (demande entrante)": { "main": [[{ "node": "Mise en forme des champs", "type": "main", "index": 0 }]] },
+    "Mise en forme des champs": { "main": [[{ "node": "Envoyer a FlowDesk", "type": "main", "index": 0 }]] },
+    "Envoyer a FlowDesk": { "main": [[{ "node": "Priorite urgente ?", "type": "main", "index": 0 }]] },
+    "Priorite urgente ?": { "main": [
+      [{ "node": "Alerter l'equipe (Slack/Email)", "type": "main", "index": 0 }],
+      [{ "node": "Fin (file standard)", "type": "main", "index": 0 }]
+    ] }
+  },
+  "active": false,
+  "settings": {},
+  "tags": ["FlowDesk", "automatisation"]
+}
